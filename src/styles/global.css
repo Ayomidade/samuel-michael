@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* ---------- Theme tokens ---------- */
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eceff3;
+  --text: #111827;
+  --muted: #4b5563;
+  --accent: #0d9488;
+  --accent-soft: #5eead4;
+  --accent-text: #0f766e;
+  --on-accent: #04120f;
+  --ok: #2f7b5c;
+  --danger: #b3261e;
+  --line: rgba(17, 24, 39, 0.14);
+  --nav-bg: rgba(246, 247, 249, 0.85);
+
+  --display: "Instrument Serif", "Times New Roman", serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --max: 1280px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --nav-h: 68px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0f14;
+  --surface: #121820;
+  --surface-2: #1a222d;
+  --text: #e6edf3;
+  --muted: #9aa7b4;
+  --accent: #2dd4bf;
+  --accent-soft: #99f6e4;
+  --accent-text: #2dd4bf;
+  --ok: #4ade80;
+  --danger: #f87171;
+  --line: rgba(230, 237, 243, 0.14);
+  --nav-bg: rgba(11, 15, 20, 0.85);
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --max: 1480px;
+  }
+}
+
+/* Inline theme → utilities emit var(...) directly, so data-theme swaps live */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-danger: var(--danger);
+  --color-line: var(--line);
+  --color-nav-bg: var(--nav-bg);
+
+  --font-display: var(--display);
+  --font-body: var(--body);
+  --font-mono: var(--mono);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: clamp(16px, 1.1vw, 18px);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.7;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Motion layer is live: Lenis owns anchor scrolling and GSAP owns the
+     reveal tweens. Neutralise the native/CSS fallbacks so the two don't
+     double up. */
+  html.motion {
+    scroll-behavior: auto;
+  }
+
+  html.motion .reveal {
+    transition: none;
+    /* Promote before the tween starts so the first frame isn't paid for
+       during animation on weaker devices. */
+    will-change: transform, opacity;
+  }
+
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+}
+
+/* Pulsing status dot */
+@keyframes dot-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.dot-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--ok);
+  animation: dot-ring 2.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .dot-pulse::after {
+    animation: none;
+    display: none;
+  }
+
+  body {
+    transition: none;
+  }
+
+  header {
+    transition: none;
+  }
+
+  .work-row h3 {
+    transform: none !important;
+    translate: none !important;
+  }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Samuel Michael | Backend-Focused Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Samuel Michael, a backend-focused full-stack developer building APIs, developer tools and products with JavaScript and the MERN stack."
+    />
+    <meta name="theme-color" content="#f6f7f9" />
+
+    <!-- TODO: replace with your deployed URL and a real 1200x630 preview image -->
+    <link rel="canonical" href="https://your-domain.com/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Samuel Michael | Backend-Focused Full-Stack Developer"
+    />
+    <meta
+      property="og:description"
+      content="APIs, developer tools and products built with JavaScript and the MERN stack."
+    />
+    <meta property="og:url" content="https://your-domain.com/" />
+    <meta property="og:image" content="https://your-domain.com/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Samuel Michael",
+        "jobTitle": "Full-Stack Developer",
+        "email": "mailto:ayomikesam@gmail.com",
+        "sameAs": [
+          "https://github.com/Ayomidade",
+          "https://linkedin.com/in/michael-samuel-522341386"
+        ]
+      }
+    </script>
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0f14'/><text x='50' y='71' font-size='62' font-family='serif' font-style='italic' fill='%232dd4bf' text-anchor='middle'>S</text></svg>"
+    />
+
+    <!-- Set theme before first paint to avoid a flash -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        // Always start at the top. Browsers restore the previous scroll offset
+        // on reload by default, which drops you mid-page with no hero
+        // animation. This has to be set during load to affect *this*
+        // navigation — doing it later from the motion module is too late.
+        if ("scrollRestoration" in history) {
+          history.scrollRestoration = "manual";
+        }
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          d.setAttribute("data-theme", saved || (dark ? "dark" : "light"));
+        } catch (e) {
+          d.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 40px 20px; font-family: sans-serif">
+        <p>
+          This page needs JavaScript to display. You can reach me at
+          ayomikesam@gmail.com.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

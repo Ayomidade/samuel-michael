@@ -13,27 +13,48 @@
     />
     <meta name="theme-color" content="#f6f7f9" />
 
-    <!-- TODO: replace with your deployed URL and a real 1200x630 preview image -->
-    <link rel="canonical" href="https://your-domain.com/" />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content="Samuel Michael | Backend-Focused Full-Stack Developer"
-    />
-    <meta
-      property="og:description"
-      content="APIs, developer tools and products built with JavaScript and the MERN stack."
-    />
-    <meta property="og:url" content="https://your-domain.com/" />
-    <meta property="og:image" content="https://your-domain.com/og.png" />
+<link rel="canonical" href="https://theayomidemichael.vercel.app/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Samuel Michael" />
+<meta property="og:locale" content="en_US" />
+<meta
+property="og:title"
+content="Samuel Michael | Backend-Focused Full-Stack Developer"
+/>
+<meta
+property="og:description"
+content="APIs, developer tools and products built with JavaScript and the MERN stack."
+/>
+<meta property="og:url" content="https://theayomidemichael.vercel.app/" />
+<meta property="og:image" content="https://theayomidemichael.vercel.app/og.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta
+property="og:image:alt"
+content="Samuel Michael, backend-focused full-stack developer"
+/>
+<!-- Without an explicit card type, X and Slack fall back to a small thumbnail. -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta
+name="twitter:title"
+content="Samuel Michael | Backend-Focused Full-Stack Developer"
+/>
+<meta
+name="twitter:description"
+content="APIs, developer tools and products built with JavaScript and the MERN stack."
+/>
+<meta name="twitter:image" content="https://theayomidemichael.vercel.app/og.png" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Samuel Michael",
-        "jobTitle": "Full-Stack Developer",
-        "email": "mailto:ayomikesam@gmail.com",
+"@type": "Person",
+"name": "Samuel Michael",
+"jobTitle": "Full-Stack Developer",
+"url": "https://theayomidemichael.vercel.app/",
+"image": "https://theayomidemichael.vercel.app/og.png",
+"email": "mailto:ayomikesam@gmail.com",
         "sameAs": [
           "https://github.com/Ayomidade",
           "https://linkedin.com/in/michael-samuel-522341386"
@@ -77,11 +98,51 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Static fallback. Crawlers and no-JS visitors read this instead of an
+         empty #root. Identity stays on the alias, matching the JSON-LD above. -->
     <noscript>
-      <div style="padding: 40px 20px; font-family: sans-serif">
-        <p>
-          This page needs JavaScript to display. You can reach me at
-          ayomikesam@gmail.com.
+      <div
+        style="
+          max-width: 62ch;
+          margin: 0 auto;
+          padding: 64px 24px;
+          font-family: ui-sans-serif, system-ui, sans-serif;
+          color: #14181d;
+          line-height: 1.6;
+        "
+      >
+        <h1 style="margin: 0 0 8px; font-size: 32px; line-height: 1.2">
+          Samuel Michael
+        </h1>
+        <p style="margin: 0 0 24px; color: #0f766e; font-size: 17px">
+          Backend-Focused Full-Stack Developer
+        </p>
+        <p style="margin: 0 0 24px">
+          I build APIs, developer tools and products with JavaScript and the
+          MERN stack, with an emphasis on the backend: clear data models,
+          predictable interfaces and the unglamorous parts that keep a system
+          maintainable.
+        </p>
+        <p style="margin: 0 0 8px; font-weight: 600">Get in touch</p>
+        <ul style="margin: 0; padding-left: 20px">
+          <li>
+            Email:
+            <a href="mailto:ayomikesam@gmail.com">ayomikesam@gmail.com</a>
+          </li>
+          <li>
+            GitHub:
+            <a href="https://github.com/Ayomidade">github.com/Ayomidade</a>
+          </li>
+          <li>
+            LinkedIn:
+            <a
+              href="https://linkedin.com/in/michael-samuel-522341386"
+              >linkedin.com/in/michael-samuel-522341386</a
+            >
+          </li>
+        </ul>
+        <p style="margin: 28px 0 0; font-size: 14px; color: #55606b">
+          This site needs JavaScript enabled for the full version.
         </p>
       </div>
     </noscript>

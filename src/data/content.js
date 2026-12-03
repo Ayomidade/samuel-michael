@@ -76,18 +76,18 @@ export const DATA = {
     {
       title: "Conclave",
       description:
-        "A team messaging app organized around rooms, with a Node.js backend and a React client. Built as a team project. My part is the backend feature layer: file uploads, a tasks API, notifications, structured mentions, and message edit, delete and reactions.",
-      tags: ["Node.js", "React", "Vite", "Tailwind CSS", "JavaScript"],
+        "A team messaging app built around rooms, decisions and tasks. Built as a team project. I own most of the messaging backend: real-time delivery and presence over Socket.IO and Redis, a re-runnable PostgreSQL migration runner, refresh-token rotation with revocable sessions, read receipts and a sync log, plus uploads, mentions, reactions and the tasks API.",
+      tags: ["Node.js", "PostgreSQL", "Socket.IO", "Redis", "React"],
       stats: [
-        { value: "Team project", label: "I own the backend feature layer" },
+        { value: "Team project", label: "I own the messaging backend" },
         { value: "Deployed", label: "first release shipped" },
       ],
       links: [
         {
           label: "GitHub ↗",
-          href: "https://github.com/Ayomidade/conclave-main",
+          href: "https://github.com/conclave-admin/conclave-main",
         },
-        { label: "Live demo ↗", href: "https://conclave-main.vercel.app/" },
+        { label: "Live demo ↗", href: "https://conclave.com.ng/" },
       ],
     },
 

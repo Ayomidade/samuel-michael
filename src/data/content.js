@@ -103,7 +103,12 @@ export const DATA = {
           label: "email verification, password reset",
         },
       ],
-      links: [],
+      links: [
+        {
+          label: "GitHub ↗",
+          href: "https://github.com/Ayomidade/queue-management-system",
+        },
+      ],
       note: "Work in progress",
     },
   ],
